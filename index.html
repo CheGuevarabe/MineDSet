@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mine.D.Set — Salle de sport</title>
+<meta name="description" content="Découvre Mine.D.Set, la salle de sport inspirée de One Piece. Visite les espaces et contacte l’équipage pour ta première séance.">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
+<symbol id="insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.8" r=".5"/></symbol>
+</defs></svg>
+<main>
+<section id="accueil">
+<div class="photos">
+<img class="active" src="neon.jpg" alt="L’enseigne néon de Mine.D.Set sur le mur noir">
+<img src="studio.jpg" alt="La salle et son sol en dalles" aria-hidden="true">
+<img src="bike.jpg" alt="Le vélo elliptique et la cage de musculation" aria-hidden="true">
+</div>
+<canvas id="ink" aria-hidden="true"></canvas>
+<header>
+<a class="brand" href="#accueil"><span><img src="logo.jpg" alt=""></span>Mine.D.Set</a>
+<nav id="menu"><a href="#accueil" aria-current="location">Accueil</a><a href="#salle">La salle</a><a href="#presentation">Présentation</a><a href="#training">Entraînement</a><a href="#action">Vidéos</a><a href="#contact">Contact</a></nav>
+<a class="social" href="https://www.instagram.com/mine_d._set_/" target="_blank" rel="noopener"><svg><use href="#insta"/></svg>Instagram<svg class="up"><use href="#arrow"/></svg></a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+</header><button id="switch" aria-label="Néon du crâne" aria-pressed="false"><span>⚡</span></button>
+<div class="intro">
+<div class="label">Salle de sport · La Louvière</div>
+<h1>Mine<b>.</b>D<b>.</b>Set</h1>
+<p class="script">Rejoins l’équipage<span> !</span></p>
+<a class="cta" href="#salle">Découvrir la salle <svg class="down"><use href="#arrow"/></svg></a>
+</div>
+<div class="base">
+<a href="#salle" class="scroll"><span></span>Défiler</a>
+<div class="controls">
+<output aria-live="polite">01</output><div class="track"></div><small>03</small>
+<button aria-label="Photo précédente"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+<button aria-label="Photo suivante"><svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+</section>
+<section id="salle" class="chapter">
+<div class="story">
+<div class="label">Chapitre 01</div>
+<h2>La salle<b>.</b></h2>
+<p>Le crâne au mur a troqué ses os pour des haltères. C’est le clin d’œil de Mine.D.Set à One Piece et à ce qui fait tenir un équipage ensemble.</p>
+<p>Ici, on se retrouve autour d’une barre, on compte les répétitions à deux et on s’encourage jusqu’à la dernière.</p>
+<a class="link" href="#presentation">Découvrir Matthias <svg class="down"><use href="#arrow"/></svg></a>
+</div>
+<div class="tour">
+<button class="panel" aria-label="Agrandir la photo de la salle"><img src="studio.jpg" alt="Vue d’ensemble de la salle"><span>+</span></button>
+<div class="tourbar"><output aria-live="polite">01 / 05</output><button class="next" aria-label="Photo suivante de la salle"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</section>
+<section id="presentation">
+<div class="label">Chapitre 02</div>
+<h2>Présentation<b>.</b></h2>
+<div class="tabs" role="tablist" aria-label="Présentation">
+<button id="tab-coach" role="tab" aria-selected="true" aria-controls="coach">01 &nbsp; Mon histoire</button>
+<button id="tab-logo" role="tab" aria-selected="false" aria-controls="origines" tabindex="-1">02 &nbsp; Mine.D.Set</button>
+</div>
+<div class="spread" id="coach" role="tabpanel" aria-labelledby="tab-coach">
+<button class="portrait" aria-label="Version manga du portrait de Matthias" aria-pressed="false">
+<img src="coach.jpg" alt="Matthias devant le néon de sa salle"><img src="manga.jpg" alt="Matthias en version manga">
+<span aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M26 13a11 11 0 1 0 0 8M26 4v10H16"/></svg></span>
+</button>
+<article class="story">
+<div class="label">Coach sportif</div>
+<h3>Moi, c’est Matthias !</h3>
+<p>Yo tout le monde ! Je suis l’heureux propriétaire de Mine.D.Set, une salle de sport indépendante à La Louvière.</p>
+<p>Je baigne dans le sport depuis mon plus jeune âge et ce, dans un sport super original… Le football ! Quoi ? Tu trouves pas ?</p>
+<p>J’y ai joué pendant presque 20 ans. Sur le terrain, j’ai eu la chance de rencontrer des préparateurs physiques qui m’ont transmis leur passion et l’amour de l’effort. Aujourd’hui, c’est à mon tour de te transmettre ça.</p>
+<p>J’ai décidé de me former à la préparation physique parce qu’avoir la pratique, c’est bien, mais avec la théorie, c’est mieux ! Je continue à suivre la recherche en musculation pour faire évoluer mes séances.</p>
+<a class="link" href="#contact">Prendre rendez-vous <svg class="down"><use href="#arrow"/></svg></a>
+</article></div>
+<div class="spread" id="origines" role="tabpanel" aria-labelledby="tab-logo" hidden>
+<button class="panel" aria-label="Agrandir les croquis du logo"><img src="croquis.jpg" alt="Les premiers croquis du crâne, un manga ouvert sur le bureau"><span>+</span></button>
+<article class="story">
+<div class="label">L’histoire de Mine.D.Set</div>
+<h3>Notre drapeau</h3>
+<p>Pourquoi ce crâne lumineux tout en haut de la salle ? Dans One Piece, chaque équipage a son Jolly Roger, son drapeau pirate. Quand le capitaine le hisse au sommet du navire, c’est tout son équipage qu’il représente.</p>
+<blockquote>« Rien n’ira au dessus, même pas moi. »</blockquote>
+<p>C’est pour ça que j’ai placé le logo de Mine.D.Set plus haut que tout le reste. Du capitaine au moussaillon, chacun compte autant que les autres. Le respect va dans les deux sens.</p>
+<p>Que tu débutes ou que tu sois athlète de haut niveau, peu importe ta taille, ton apparence ou tes origines. Viens avec de la volonté et de bonnes intentions, on t’accueillera à bras ouverts !</p>
+<a class="link" href="https://www.instagram.com/mine_d._set_/p/DO6YYy2CF8G/?img_index=1" target="_blank" rel="noopener">Lire le texte de Matthias <svg class="up"><use href="#arrow"/></svg></a>
+</article></div>
+</section>
+<section id="training" class="chapter">
+<button class="panel" aria-label="Agrandir la photo du matériel"><img src="bike.jpg" alt="Le matériel de Mine.D.Set"><span>+</span></button>
+<div class="story">
+<div class="label">Chapitre 03</div>
+<h2>Entraînement<b>.</b></h2>
+<details open><summary>Force</summary><p>Dans la cage de musculation, alterne squats, tractions, développé couché à la barre et dips. D’une séance à l’autre, suis ta progression en charge ou en répétitions.</p></details>
+<details><summary>Cardio</summary><p>Sur le vélo elliptique, coordonne le mouvement des bras et des jambes. Alterne sprints et récupération ou garde une cadence régulière sur la durée.</p></details>
+<details><summary>Mobilité</summary><p>Profite de l’espace au sol pour mobiliser les épaules, les hanches et les chevilles avant de passer à la barre.</p></details>
+</div>
+</section>
+<section id="action">
+<div class="label">Chapitre 04</div>
+<h2>En action<b>.</b></h2>
+<div class="sessions">
+<div class="solo">
+<div class="session-head"><h3>Matthias en solo</h3><div class="pager"><button class="next prev" aria-label="Vidéo solo précédente"><svg><use href="#arrow"/></svg></button><button class="next" aria-label="Vidéo solo suivante"><svg><use href="#arrow"/></svg></button></div></div>
+<div class="feature">
+<button class="movie" aria-label="Lire la vidéo solo"><video muted playsinline preload="metadata"></video></button>
+<div class="playlist" aria-label="Vidéos de Matthias">
+<button data-time="7" data-file="clip1.mp4">Dips</button>
+<button data-time="12" data-file="clip8.mp4">Rowing à la T-bar</button>
+<button data-time="5" data-file="clip10.mp4">Prépa foot</button>
+<button data-time="3" data-file="clip9.mp4">Prépa boxe</button>
+<button data-time="4" data-file="clip6.mp4">Circuit cardio</button>
+<button data-time="7" data-file="clip7.mp4">Mobilité des hanches</button>
+<button data-time="10" data-file="clip5.mp4">Mobilité</button>
+</div></div></div>
+<div class="group"><div class="session-head"><h3>Cours collectif</h3></div>
+<button class="movie" aria-label="Lire le cours collectif"><video muted playsinline preload="metadata" src="clip3.mp4#t=5"></video></button></div>
+</div>
+</section>
+<dialog id="player" aria-label="Exercice en vidéo"><button class="close" aria-label="Fermer la vidéo">×</button><video controls playsinline></video><div class="pager"><button class="next prev" aria-label="Exercice précédent"><svg><use href="#arrow"/></svg></button><output aria-live="polite"></output><button class="next" aria-label="Exercice suivant"><svg><use href="#arrow"/></svg></button></div></dialog>
+<audio id="buzz" preload="auto" src="neon.wav"></audio><section id="contact">
+<div class="label">Chapitre 05</div>
+<h2>Prêt à embarquer<b> ?</b></h2>
+<p>Coaching tous niveaux à La Louvière, uniquement sur rendez-vous. Écris-moi sur Instagram pour réserver ta séance.</p>
+<a class="cta" href="https://www.instagram.com/mine_d._set_/" target="_blank" rel="noopener"><svg><use href="#insta"/></svg> @mine_d._set_ <svg class="up"><use href="#arrow"/></svg></a>
+</section>
+</main>
+<footer><a class="brand" href="#accueil"><span><img src="logo.jpg" alt=""></span>Mine.D.Set</a><a class="link" href="#accueil">Retour en haut <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></footer>
+<dialog id="zoom" aria-label="Photo agrandie"><button class="next" aria-label="Photo suivante de la salle"><svg><use href="#arrow"/></svg></button><button class="close" aria-label="Fermer">×</button><img alt=""></dialog>
+</body></html>
+
+
+
+
