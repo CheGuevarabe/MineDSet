@@ -10,7 +10,7 @@ function change(step){
   })
   $('output').value='0'+(current+1)
   $('.track').style.setProperty('--progress',100*(current+1)/slides.length+'%')
-  light.hidden=current!==0;setLight(false);draw()
+  light.style.transform=current?"translate(-50%,-50%) rotate(16deg)":"";setLight(false);draw()
 }
 document.querySelectorAll('.controls button').forEach((el,i)=>el.onclick=()=>change(i?1:-1))
 let start
@@ -133,7 +133,7 @@ $('.portrait').onclick=function(){
 
 }
 const buzz=$('#buzz')
-buzz.volume=.26
+buzz.volume=.16
 let lastSound=-2000
 function sound(){
  if(performance.now()-lastSound<950)return
@@ -144,7 +144,7 @@ function sound(){
 const views=[
  [$('.tour img').src,'Vue d’ensemble de la salle'],
  ['mirror.jpg','Le miroir et le plateau d’entraînement'],
- [slides[2].src,'Le vélo elliptique et la cage'],
+ ['bike.jpg','Le vélo elliptique et la cage'],
  ['window.jpg','Le coin près de la fenêtre'],
  [slides[0].src,'L’enseigne et les steps']
 ]
@@ -195,5 +195,7 @@ swipe($('.solo .movie'),step=>choose(index+step))
 modal.onkeydown=e=>{
  if(!$('#zoom .next').hidden && ['ArrowLeft','ArrowRight'].includes(e.key))visit(e.key==='ArrowRight'?1:-1)
 }
+
+
 
 

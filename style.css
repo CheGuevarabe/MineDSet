@@ -45,7 +45,7 @@ h1,h2{font:400 min(12.65vw,22svh)/.99 Anton;text-transform:uppercase;letter-spac
 .scroll span{width:1px;height:43px;background:linear-gradient(var(--red) 58%,#686868 58%)}
 .controls{font:21px Anton;gap:14px}
 .track{height:2px;width:86px;background:#ffffff45}
-.track:before{display:block;content:"";height:100%;background:var(--red);width:var(--progress,33.33%);transition:width .4s}
+.track:before{display:block;content:"";height:100%;background:var(--red);width:var(--progress,50%);transition:width .4s}
 small{font-size:15px;color:#bbb;margin-right:12px}
 .controls button,dialog button,.panel span{border:1px solid #fff9;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;transition:.25s}
 .controls button:hover,dialog button:hover,.panel:hover span{background:var(--red);color:black;border-color:transparent}
@@ -197,4 +197,14 @@ blockquote{font-size:clamp(22px,2vw,40px)}
 .portrait span,.tourbar .next{width:48px;height:48px}
 }
 
+
+.portrait{z-index:11}
+.photos img:nth-child(2){width:min(59vw,99svh);height:auto;left:75%;top:49%;translate:-47% -49%;clip-path:inset(26% 13% 27% 13%);filter:grayscale(1) brightness(.46) contrast(1.13);transition:opacity .55s,filter .25s}
+.lit .photos img:nth-child(2){filter:grayscale(1) brightness(1.26);animation:strike .32s both}
+.playlist button:nth-child(4),.playlist button:last-child{font-size:clamp(16px,1.42vw,31px);line-height:1.04}
+#player output{text-align:center;flex:1}
+.pager .next{flex-shrink:0}
+@media(max-aspect-ratio:1/1){.photos img:nth-child(2){left:51%;top:29%;width:min(137vw,68svh)}}
+@media(max-width:580px){.playlist{grid-template-rows:none}.playlist button:nth-child(4),.playlist button:last-child{font-size:19px}}
+#accueil{overflow:clip}.photos img:nth-child(2){mix-blend-mode:screen}
 
