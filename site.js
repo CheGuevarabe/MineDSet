@@ -10,7 +10,9 @@ function change(step){
   })
   $('output').value='0'+(current+1)
   $('.track').style.setProperty('--progress',100*(current+1)/slides.length+'%')
-  light.style.transform=current?"translate(-50%,-50%) rotate(16deg)":"";setLight(false);draw()
+  light.style.transform=current?"translate(-50%,-50%) rotate(16deg)":""
+  draw()
+  ignite()
 }
 document.querySelectorAll('.controls button').forEach((el,i)=>el.onclick=()=>change(i?1:-1))
 let start
@@ -28,8 +30,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#burger')) menu(fals
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
 const modal=document.getElementById("zoom")
 document.querySelectorAll('.panel').forEach(el=>el.onclick=()=>{
-  $('#zoom img').src=el.firstChild.src
-  $('#zoom img').alt=el.firstChild.alt
+  $('#zoom img').src=el.querySelector('img').currentSrc || el.querySelector('img').src
+  $('#zoom img').alt=el.querySelector('img').alt
   modal.querySelector(".next").hidden=!el.closest(".tour");modal.showModal()
 })
 modal.onclick=()=>modal.close()
@@ -102,14 +104,73 @@ document.body.append(texture)
 
 
 
-function setLight(on){
-  $('#accueil').classList.toggle('lit',on)
-  if(on && light.getAttribute("aria-pressed")!=="true") sound();light.setAttribute('aria-pressed',String(on))
+const hero=$('#accueil'), buzz=$('#buzz')
+buzz.volume=.16
+let lightTimer, lastIgnition=-Infinity, soundBlocked=false
+function heroVisible(){
+  const {top,bottom}=hero.getBoundingClientRect()
+  return !document.hidden && top<=innerHeight*.5 && bottom>innerHeight*.5
 }
-light.onpointerenter=e=>{if(e.pointerType==='mouse')setLight(true)}
-light.onpointerleave=e=>{if(e.pointerType==='mouse')setLight(false)}
-light.onclick=e=>{if(e.detail && e.pointerType==='mouse'){if(buzz.paused)sound();return} if(!e.detail||e.pointerType!=='mouse') setLight(light.getAttribute('aria-pressed')!=='true')}
-light.onblur=()=>setLight(false)
+function flashNeon(){
+  hero.classList.add('lit')
+  light.setAttribute('aria-label','Rejouer l’allumage du néon avec le son')
+  const image=slides[current]
+  image.classList.remove('strike')
+  void image.offsetWidth
+  image.classList.add('strike')
+}
+function ignite(){
+  clearTimeout(lightTimer)
+  // Un survol suivi d’un clic ne doit pas superposer deux grésillements.
+  if(!soundBlocked && performance.now()-lastIgnition<950)return
+  const started=lastIgnition=performance.now()
+  soundBlocked=false
+  light.classList.remove('needs-sound')
+  // Caler le premier éclair sur le début réel du son, même si le réseau tarde.
+  let lit=false
+  const show=()=>{
+    if(lit || lastIgnition!==started)return
+    lit=true
+    flashNeon()
+  }
+  const fallback=setTimeout(show,250)
+  buzz.currentTime=0
+  buzz.play().then(show).catch(error=>{
+    if(lastIgnition!==started)return
+    show()
+    soundBlocked=error.name==='NotAllowedError'
+    light.classList.toggle('needs-sound',soundBlocked)
+  }).finally(()=>clearTimeout(fallback))
+}
+function scheduleLight(){
+  if(hero.classList.contains('lit'))return
+  if(!heroVisible()){
+    clearTimeout(lightTimer)
+    lightTimer=null
+  }else if(!lightTimer){
+    lightTimer=setTimeout(()=>{
+      lightTimer=null
+      if(heroVisible())ignite()
+    },2400)
+  }
+}
+const visibility=new IntersectionObserver(scheduleLight,{threshold:[0,.25,.5,.75,1]})
+visibility.observe(hero)
+document.addEventListener('visibilitychange',scheduleLight)
+light.onpointermove=e=>{
+  if(e.pointerType==='mouse' && !hero.classList.contains('lit'))ignite()
+}
+light.onclick=ignite
+// Ne pas détourner les liens, les commandes du diaporama ou le défilement.
+function resumeNeon(e){
+  if(!e.isTrusted || !soundBlocked || !heroVisible() || e.target.closest('a,button'))return
+  if(e.type==='keydown' && !['Enter',' '].includes(e.key))return
+  if(e.type==='pointerdown' && (e.pointerType!=='mouse' || e.button!==0))return
+  ignite()
+}
+hero.addEventListener('pointerdown',resumeNeon,{passive:true})
+hero.addEventListener('click',resumeNeon)
+document.addEventListener('keydown',resumeNeon)
 const tabs=Array.from(document.querySelectorAll('[role=tab]'))
 tabs.forEach((tab,i)=>{
  tab.onclick=()=>tabs.forEach(t=>{
@@ -132,28 +193,25 @@ $('.portrait').onclick=function(){
 
 
 }
-const buzz=$('#buzz')
-buzz.volume=.16
-let lastSound=-2000
-function sound(){
- if(performance.now()-lastSound<950)return
- lastSound=performance.now()
- buzz.currentTime=0
- buzz.play().catch(()=>{lastSound=-2000})
-}
 const views=[
- [$('.tour img').src,'Vue d’ensemble de la salle'],
- ['mirror.jpg','Le miroir et le plateau d’entraînement'],
- ['bike.jpg','Le vélo elliptique et la cage'],
- ['window.jpg','Le coin près de la fenêtre'],
- [slides[0].src,'L’enseigne et les steps']
+ ['assets/studio.webp','assets/studio-800.webp','Vue d’ensemble de la salle'],
+ ['assets/mirror.webp','assets/mirror-800.webp','Le miroir et le plateau d’entraînement'],
+ ['assets/bike.webp','assets/bike-800.webp','Le vélo elliptique et la cage'],
+ ['assets/window.webp','assets/window-800.webp','Le coin près de la fenêtre']
 ]
 let view=0
 function visit(step){
  view=(view+views.length+step)%views.length
- const [src,alt]=views[view]
- for(const img of [$('.tour img'),$('#zoom img')]){img.src=src;img.alt=alt}
- $('.tour output').value='0'+(view+1)+' / 05'
+ const [src,small,alt]=views[view]
+ const img=$('.tour img')
+ $('.tour source').srcset=small||src
+ img.src=src
+ img.alt=alt
+ if(modal.open){
+   $('#zoom img').src=matchMedia('(max-width: 800px)').matches && small ? small : src
+   $('#zoom img').alt=alt
+ }
+ $('.tour output').value='0'+(view+1)+' / 0'+views.length
 }
 $('.tour .next').onclick=()=>visit(1)
 $('#zoom .next').onclick=e=>{e.stopPropagation();visit(1)}
@@ -199,3 +257,11 @@ modal.onkeydown=e=>{
 
 
 
+const legal=$('#legal')
+$('#legal-open').onclick=()=>legal.showModal()
+$('#legal .close').onclick=()=>legal.close()
+legal.onclick=e=>{
+ const r=legal.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) legal.close()
+}
+swipe(modal,step=>{if(!$('#zoom .next').hidden) visit(step)})

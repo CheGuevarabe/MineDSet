@@ -3,30 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mine.D.Set — Salle de sport</title>
-<meta name="description" content="Découvre Mine.D.Set, la salle de sport inspirée de One Piece. Visite les espaces et contacte l’équipage pour ta première séance.">
-<link rel="icon" href="logo.jpg">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
+<title>Mine.D.Set — Coaching privé et collectif à La Louvière</title>
+<meta name="description" content="Découvre Mine.D.Set, la salle de sport inspirée de One Piece. Retrouve les tarifs des séances individuelles et collectives à La Louvière et réserve avec Matthias.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css?v=04915ad253">
+<script defer src="site.js?v=f706678429"></script>
+<link rel="stylesheet" href="mascotte.css?v=bd715ade49">
+<script defer src="mascotte.js?v=cbccf023b2"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
 <symbol id="insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.8" r=".5"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M4.1 17.3A9.6 9.6 0 1 1 7 20.1l-5 1.5Z"/><path fill="currentColor" stroke="none" d="M8 6.5c-1.6.1-2.2 2.4-1.4 4.1 1.4 3.2 4.2 5.7 7.4 6.4 2 .5 3.7-1 3.6-2.5l-3.1-1.6-1.5 1.5a9.3 9.3 0 0 1-3.9-3.6l1.2-1.5L9 6.5Z"/></symbol>
 </defs></svg>
 <main>
 <section id="accueil">
 <div class="photos">
-<img class="active" src="neon.jpg" alt="L’enseigne néon de Mine.D.Set sur le mur noir">
-<img src="embleme.jpg" alt="Le crâne lumineux aux haltères sur fond noir" aria-hidden="true">
+<picture><source media="(max-width: 800px)" srcset="assets/neon-800.webp"><img class="active" src="assets/neon.webp" alt="L’enseigne néon de Mine.D.Set sur le mur noir"></picture>
+<picture><source media="(max-width: 800px)" srcset="assets/embleme-800.webp"><img src="assets/embleme.webp" alt="Le crâne lumineux aux haltères sur fond noir" aria-hidden="true"></picture>
 </div>
 <canvas id="ink" aria-hidden="true"></canvas>
 <header>
-<a class="brand" href="#accueil"><span><img src="logo.jpg" alt=""></span>Mine.D.Set</a>
-<nav id="menu"><a href="#accueil" aria-current="location">Accueil</a><a href="#salle">La salle</a><a href="#presentation">Présentation</a><a href="#training">Entraînement</a><a href="#action">Vidéos</a><a href="#contact">Contact</a></nav>
+<a class="brand" href="#accueil"><span><img src="assets/logo.svg" alt=""></span>Mine.D.Set</a>
+<nav id="menu"><a href="#accueil" aria-current="location">Accueil</a><a href="#salle">La salle</a><a href="#presentation">Présentation</a><a href="#training">Entraînement</a><a href="#action">Vidéos</a><a href="#offres">Tarifs</a><a href="#contact">Contact</a></nav>
 <a class="social" href="https://www.instagram.com/mine_d._set_/" target="_blank" rel="noopener"><svg><use href="#insta"/></svg>Instagram<svg class="up"><use href="#arrow"/></svg></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
-</header><button id="switch" aria-label="Néon du crâne" aria-pressed="false"><span>⚡</span></button>
+</header><button id="switch" aria-label="Allumer le néon avec le son"><span aria-hidden="true"><i>⚡</i><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></span></button>
 <div class="intro">
 <div class="label">Salle de sport · La Louvière</div>
 <h1>Mine<b>.</b>D<b>.</b>Set</h1>
@@ -48,11 +51,11 @@
 <h2>La salle<b>.</b></h2>
 <p>Le crâne au mur a troqué ses os pour des haltères. C’est le clin d’œil de Mine.D.Set à One Piece et à ce qui fait tenir un équipage ensemble.</p>
 <p>Ici, on se retrouve autour d’une barre, on compte les répétitions à deux et on s’encourage jusqu’à la dernière.</p>
-<a class="link" href="#presentation">Découvrez votre futur coach <svg class="down"><use href="#arrow"/></svg></a>
+<a class="link" href="#presentation">Découvre ton futur coach <svg class="down"><use href="#arrow"/></svg></a>
 </div>
 <div class="tour">
-<button class="panel" aria-label="Agrandir la photo de la salle"><img src="studio.jpg" alt="Vue d’ensemble de la salle"><span>+</span></button>
-<div class="tourbar"><output aria-live="polite">01 / 05</output><button class="next" aria-label="Photo suivante de la salle"><svg><use href="#arrow"/></svg></button></div>
+<button class="panel" aria-label="Agrandir la photo de la salle"><picture><source media="(max-width: 800px)" srcset="assets/studio-800.webp"><img loading="lazy" decoding="async" src="assets/studio.webp" alt="Vue d’ensemble de la salle"></picture><span>+</span></button>
+<div class="tourbar"><output aria-live="polite">01 / 04</output><button class="next" aria-label="Photo suivante de la salle"><svg><use href="#arrow"/></svg></button></div>
 </div>
 </section>
 <section id="presentation">
@@ -64,7 +67,7 @@
 </div>
 <div class="spread" id="coach" role="tabpanel" aria-labelledby="tab-coach">
 <button class="portrait" aria-label="Version manga du portrait de Matthias" aria-pressed="false">
-<img src="coach.jpg" alt="Matthias devant le néon de sa salle"><img src="manga.jpg" alt="Matthias en version manga">
+<picture><source media="(max-width: 800px)" srcset="assets/coach-800.webp"><img loading="lazy" decoding="async" src="assets/coach.webp" alt="Matthias devant le néon de sa salle"></picture><picture><source media="(max-width: 800px)" srcset="assets/manga-800.webp"><img loading="lazy" decoding="async" src="assets/manga.webp" alt="Matthias en version manga"></picture>
 <span aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M26 13a11 11 0 1 0 0 8M26 4v10H16"/></svg></span>
 </button>
 <article class="story">
@@ -77,19 +80,20 @@
 <a class="link" href="#contact">Prendre rendez-vous <svg class="down"><use href="#arrow"/></svg></a>
 </article></div>
 <div class="spread" id="origines" role="tabpanel" aria-labelledby="tab-logo" hidden>
-<button class="panel" aria-label="Agrandir les croquis du logo"><img src="croquis.jpg" alt="Les premiers croquis du crâne, un manga ouvert sur le bureau"><span>+</span></button>
+<div class="sketches"><button class="panel" aria-label="Agrandir les croquis du logo"><picture><source media="(max-width: 800px)" srcset="assets/croquis-800.webp"><img loading="lazy" decoding="async" src="assets/croquis.webp" alt="Les premiers croquis du crâne, un manga ouvert sur le bureau"></picture><span>+</span></button>
+<button class="panel" aria-label="Agrandir le carnet de Matthias"><picture><source media="(max-width: 800px)" srcset="assets/carnet-800.webp"><img loading="lazy" decoding="async" src="assets/carnet.webp" alt="Mes notes manuscrites à côté de mes tomes de One Piece"></picture><span>+</span></button></div>
 <article class="story">
 <div class="label">L’histoire de Mine.D.Set</div>
 <h3>Notre drapeau</h3>
 <p>Pourquoi ce crâne lumineux tout en haut de la salle ? Dans One Piece, chaque équipage a son Jolly Roger, son drapeau pirate. Quand le capitaine le hisse au sommet du navire, c’est tout son équipage qu’il représente.</p>
-<blockquote>« Rien n’ira au dessus, même pas moi. »</blockquote>
+<blockquote>« Rien n’ira au-dessus, même pas moi. »</blockquote>
 <p>C’est pour ça que j’ai placé le logo de Mine.D.Set plus haut que tout le reste. Du capitaine au moussaillon, chacun compte autant que les autres. Le respect va dans les deux sens.</p>
 <p>Que tu débutes ou que tu sois athlète de haut niveau, peu importe ta taille, ton apparence ou tes origines. Viens avec de la volonté et de bonnes intentions, on t’accueillera à bras ouverts !</p>
-<a class="link" href="https://www.instagram.com/mine_d._set_/p/DO6YYy2CF8G/?img_index=1" target="_blank" rel="noopener">Lire le texte de Matthias <svg class="up"><use href="#arrow"/></svg></a>
+<a class="link" href="https://www.instagram.com/mine_d._set_/p/DO6YYy2CF8G/?img_index=1" target="_blank" rel="noopener">Lire mon texte <svg class="up"><use href="#arrow"/></svg></a>
 </article></div>
 </section>
 <section id="training" class="chapter">
-<button class="panel" aria-label="Agrandir la photo du matériel"><img src="bike.jpg" alt="Le matériel de Mine.D.Set"><span>+</span></button>
+<button class="panel" aria-label="Agrandir la photo du matériel"><picture><source media="(max-width: 800px)" srcset="assets/bike-800.webp"><img loading="lazy" decoding="async" src="assets/bike.webp" alt="Le matériel de Mine.D.Set"></picture><span>+</span></button>
 <div class="story">
 <div class="label">Chapitre 03</div>
 <h2>Entraînement<b>.</b></h2>
@@ -107,30 +111,94 @@
 <div class="feature">
 <button class="movie" aria-label="Lire la vidéo solo"><video muted playsinline preload="metadata"></video></button>
 <div class="playlist" aria-label="Vidéos de Matthias">
-<button data-time="7" data-file="clip1.mp4">Dips</button>
-<button data-time="12" data-file="clip8.mp4">Rowing à la T-bar</button>
-<button data-time="5" data-file="clip10.mp4">Prépa foot</button>
-<button data-time="3" data-file="clip9.mp4">Prépa complète force/endurance</button>
-<button data-time="4" data-file="clip6.mp4">Circuit cardio</button>
-<button data-time="7" data-file="clip7.mp4">Mobilité des hanches</button>
-<button data-time="10" data-file="clip5.mp4">Après mon coaching voici de quoi tu seras capable !</button>
+<button data-time="7" data-file="assets/clip1.mp4">Dips</button>
+<button data-time="12" data-file="assets/clip8.mp4">Rowing à la T-bar</button>
+<button data-time="5" data-file="assets/clip10.mp4">Prépa foot</button>
+<button data-time="3" data-file="assets/clip9.mp4">Prépa complète force/endurance</button>
+<button data-time="4" data-file="assets/clip6.mp4">Circuit cardio</button>
+<button data-time="7" data-file="assets/clip7.mp4">Mobilité des hanches</button>
+<button data-time="10" data-file="assets/clip5.mp4">Après mon coaching, voici de quoi tu seras capable !</button>
 </div></div></div>
 <div class="group"><div class="session-head"><h3>Cours collectif</h3></div>
-<button class="movie" aria-label="Lire le cours collectif"><video muted playsinline preload="metadata" src="clip3.mp4#t=5"></video></button></div>
+<button class="movie" aria-label="Lire le cours collectif"><video muted playsinline preload="metadata" src="assets/clip3.mp4#t=5"></video></button></div>
+</div>
+</section>
+<section id="offres">
+<div class="label">Chapitre 05</div>
+<h2>Les tarifs<b>.</b></h2>
+<div class="plans">
+<article class="ticket">
+<div class="stub">01 &nbsp; / &nbsp; Coaching individuel</div>
+<h3>Privé</h3>
+<p>1&nbsp;h pour toi, à ton rythme.</p>
+<dl>
+<div><dt>1 séance</dt><dd>35 €</dd></div>
+<div><dt>4 séances</dt><dd>130 €</dd></div>
+<div><dt>8 séances</dt><dd>250 €</dd></div>
+</dl>
+<a class="cta" target="_blank" rel="noopener" href="https://wa.me/32477263355?text=Salut%20Matthias%20%21%20Je%20voudrais%20r%C3%A9server%20un%20coaching%20individuel.%20Quels%20sont%20tes%20cr%C3%A9neaux%20%3F"><svg><use href="#wa"/></svg>Réserver en privé<svg class="up"><use href="#arrow"/></svg></a>
+</article>
+<article class="ticket">
+<div class="stub">02 &nbsp; / &nbsp; De 2 à 4 personnes</div>
+<h3>Collectif</h3>
+<p>1&nbsp;h avec ton équipage !</p>
+<dl>
+<div><dt>1 séance</dt><dd>15 €</dd></div>
+<div><dt>5 séances</dt><dd>70 €</dd></div>
+</dl>
+<div class="rate-note">Tarifs par personne</div>
+<a class="cta" target="_blank" rel="noopener" href="https://wa.me/32477263355?text=Salut%20Matthias%20%21%20Je%20voudrais%20r%C3%A9server%20un%20cours%20collectif.%20Quels%20sont%20tes%20cr%C3%A9neaux%20%3F"><svg><use href="#wa"/></svg>Réserver en groupe<svg class="up"><use href="#arrow"/></svg></a>
+</article>
 </div>
 </section>
 <dialog id="player" aria-label="Exercice en vidéo"><button class="close" aria-label="Fermer la vidéo">×</button><video controls playsinline></video><div class="pager"><button class="next prev" aria-label="Exercice précédent"><svg><use href="#arrow"/></svg></button><output aria-live="polite"></output><button class="next" aria-label="Exercice suivant"><svg><use href="#arrow"/></svg></button></div></dialog>
-<audio id="buzz" preload="auto" src="neon.wav"></audio><section id="contact">
-<div class="label">Chapitre 05</div>
+<audio id="buzz" preload="auto" src="assets/neon.wav?v=886363c0"></audio>
+<section id="contact">
+<div class="label">Chapitre 06</div>
 <h2>Prêt à embarquer<b> ?</b></h2>
-<p>Coaching tous niveaux à La Louvière, uniquement sur rendez-vous. Écris-moi sur Instagram pour réserver ta séance.</p>
-<a class="cta" href="https://www.instagram.com/mine_d._set_/" target="_blank" rel="noopener"><svg><use href="#insta"/></svg> @mine_d._set_ <svg class="up"><use href="#arrow"/></svg></a>
+<div class="practical">
+<div class="booking">
+<h3>Infos pratiques</h3>
+<p>Je t’accueille à La Louvière, quel que soit ton niveau, <strong>uniquement sur rendez-vous.</strong> Chaque séance dure <strong>1&nbsp;h</strong>, en privé comme en collectif.</p>
+<dl>
+<div><dt>La salle</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Chauss%C3%A9e%20de%20Redemont%20119%2C%207100%20La%20Louvi%C3%A8re%2C%20Belgique" target="_blank" rel="noopener">Chaussée de Redemont 119<br>7100 La Louvière</a></dd></div>
+<div><dt>Horaires</dt><dd>Du lundi au vendredi de 9 h à 20 h 30<br>Le samedi de 9 h à 14 h</dd></div>
+<div><dt>Contact</dt><dd><a href="tel:+32477263355">+32 477 26 33 55</a><br><a href="mailto:Minedsetpro@hotmail.com">Minedsetpro@hotmail.com</a></dd></div>
+</dl>
+<p>Écris-moi pour réserver ta séance.</p>
+<div class="book-links">
+<a class="cta" href="https://wa.me/32477263355?text=Salut%20Matthias%20%21%20Je%20voudrais%20r%C3%A9server%20une%20s%C3%A9ance%20chez%20Mine.D.Set." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>
+<a class="cta" href="https://www.instagram.com/mine_d._set_/" target="_blank" rel="noopener"><svg><use href="#insta"/></svg>Instagram</a>
+</div>
+</div>
+<div class="map-box">
+<a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.46495%2C4.20493" target="_blank" rel="noopener" aria-label="Itinéraire Google Maps vers Mine.D.Set, chaussée de Redemont 119">
+<img class="district" loading="lazy" src="assets/plan.svg" alt="Plan du quartier de la salle à La Louvière">
+<span class="pin"><img src="assets/logo.svg" alt=""></span>
+<span class="map-link">Itinéraire Google Maps <svg class="up"><use href="#arrow"/></svg></span>
+</a>
+<a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© Les contributeurs d’OpenStreetMap</a>
+</div>
+</div>
 </section>
 </main>
-<footer><a class="brand" href="#accueil"><span><img src="logo.jpg" alt=""></span>Mine.D.Set</a><a class="link" href="#accueil">Retour en haut <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></footer>
+<footer><a class="brand" href="#accueil"><span><img src="assets/logo.svg" alt=""></span>Mine.D.Set</a><button id="legal-open" aria-haspopup="dialog">Mentions légales</button>
+<dialog id="legal" aria-labelledby="legal-title">
+<button type="button" class="close" aria-label="Fermer les mentions légales">×</button>
+<h2 id="legal-title">Mentions légales<b>.</b></h2>
+<h3>Éditeur</h3>
+<p>Mine.D.Set · Matthias Galouzis<br>Coach sportif indépendant, personne physique<br>N° d’entreprise 1002.856.274<br>TVA BE 1002.856.274</p>
+<p>Adresse de la salle<br>Chaussée de Redemont 119, 7100 La Louvière, Belgique</p>
+<p><a href="tel:+32477263355">+32 477 26 33 55</a><br><a href="mailto:Minedsetpro@hotmail.com">Minedsetpro@hotmail.com</a></p>
+<h3>Réservations et confidentialité</h3>
+<p>Les boutons de réservation ouvrent WhatsApp ou Instagram. C’est toi qui envoies le message. Je te confirme ensuite le créneau. Aucun paiement ne se fait sur ce site.</p>
+<p>Le plan et les médias sont intégrés au site. Aucun outil de suivi publicitaire n’y est installé. Si tu ouvres un lien externe, les règles de confidentialité du service concerné s’appliquent.</p>
+<p>Pour toute question sur tes données ou pour exercer tes droits, contacte-moi à l’adresse ci-dessus.</p>
+<h3>Crédits</h3>
+<p>Hébergement de la version en ligne · GitHub Pages, GitHub, Inc.<br>Plan d’après les données <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap, sous licence ODbL</a>.</p>
+</dialog><a class="link" href="#accueil">Retour en haut <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></footer>
 <dialog id="zoom" aria-label="Photo agrandie"><button class="next" aria-label="Photo suivante de la salle"><svg><use href="#arrow"/></svg></button><button class="close" aria-label="Fermer">×</button><img alt=""></dialog>
 </body></html>
-
 
 
 
