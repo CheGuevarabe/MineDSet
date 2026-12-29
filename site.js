@@ -12,7 +12,7 @@ function change(step){
   $('.track').style.setProperty('--progress',100*(current+1)/slides.length+'%')
   light.style.transform=current?"translate(-50%,-50%) rotate(16deg)":""
   draw()
-  ignite()
+  if(!quietEntry)ignite()
 }
 document.querySelectorAll('.controls button').forEach((el,i)=>el.onclick=()=>change(i?1:-1))
 let start
@@ -42,16 +42,18 @@ ribbon.innerHTML=('<div>'+['Mine.D.Set','Force','Cardio','Mobilité','マイン�
 $('#accueil').after(ribbon)
 
 // Traits de plume orientés vers l’enseigne.
-function draw(){
- const canvas=$('#ink'),ctx=canvas.getContext('2d')
+function draw(canvas=$('#ink')){
+ const entrance=canvas.id==='entry-ink'
+ const ctx=canvas.getContext('2d')
  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2)
  canvas.width=w*d; canvas.height=h*d;ctx.scale(d,d)
  let seed=127
  const rnd=()=> (seed=seed*16807%2147483647)/2147483647
  const portrait=w<=innerHeight
- const x=w*(portrait?.51:.75),y=h*(portrait?.29:.49)
+ const x=w*(entrance?.5:portrait?.51:.75),y=h*(entrance?.47:portrait?.29:.49)
  const unit=slides[0].clientWidth/1440
- Object.assign(light.style,{left:x+"px",top:y+"px",width:450*unit+"px",height:310*unit+"px"});ctx.save();ctx.translate(x,y)
+ if(!entrance)Object.assign(light.style,{left:x+"px",top:y+"px",width:450*unit+"px",height:310*unit+"px"})
+ ctx.save();ctx.translate(x,y)
  for(let i=0;i<560;i++){
    ctx.save()
    const angle=rnd()*Math.PI*2
@@ -62,7 +64,7 @@ function draw(){
    ctx.beginPath();ctx.moveTo(from,0);ctx.lineTo(edge+10,0);ctx.lineTo(edge+10, .45+rnd()**5*3);ctx.fill()
    ctx.restore()
  }
- if(!current){
+ if(!entrance && !current){
    ctx.scale(unit,unit);ctx.rotate(-.64)
    ctx.fillStyle='#ff382c'
    for(let i=0;i<76;i++){
@@ -86,7 +88,10 @@ function draw(){
  }
  ctx.restore()
 }
-window.addEventListener('resize',draw)
+window.addEventListener('resize',()=>{
+  draw()
+  if(entry.open)draw($('#entry-ink'))
+})
 draw()
 // Grain de papier imprimé.
 const paper=document.createElement('canvas')
@@ -104,9 +109,9 @@ document.body.append(texture)
 
 
 
-const hero=$('#accueil'), buzz=$('#buzz')
+const hero=$('#accueil'), buzz=$('#buzz'), entry=$('#entry')
 buzz.volume=.16
-let lightTimer, lastIgnition=-Infinity, soundBlocked=false
+let lastIgnition=-Infinity, soundBlocked=false, quietEntry=false, entering=false
 function heroVisible(){
   const {top,bottom}=hero.getBoundingClientRect()
   return !document.hidden && top<=innerHeight*.5 && bottom>innerHeight*.5
@@ -118,9 +123,12 @@ function flashNeon(){
   image.classList.remove('strike')
   void image.offsetWidth
   image.classList.add('strike')
+  if(entry.open){
+    entry.classList.add('ignited')
+    setTimeout(finishEntry,matchMedia('(prefers-reduced-motion: reduce)').matches?0:970)
+  }
 }
 function ignite(){
-  clearTimeout(lightTimer)
   // Un survol suivi d’un clic ne doit pas superposer deux grésillements.
   if(!soundBlocked && performance.now()-lastIgnition<950)return
   const started=lastIgnition=performance.now()
@@ -142,25 +150,31 @@ function ignite(){
     light.classList.toggle('needs-sound',soundBlocked)
   }).finally(()=>clearTimeout(fallback))
 }
-function scheduleLight(){
-  if(hero.classList.contains('lit'))return
-  if(!heroVisible()){
-    clearTimeout(lightTimer)
-    lightTimer=null
-  }else if(!lightTimer){
-    lightTimer=setTimeout(()=>{
-      lightTimer=null
-      if(heroVisible())ignite()
-    },2400)
-  }
+function finishEntry(){
+  if(!entry.open)return
+  entry.close()
+  draw()
+  hero.tabIndex=-1
+  hero.focus({preventScroll:true})
 }
-const visibility=new IntersectionObserver(scheduleLight,{threshold:[0,.25,.5,.75,1]})
-visibility.observe(hero)
-document.addEventListener('visibilitychange',scheduleLight)
-light.onpointermove=e=>{
-  if(e.pointerType==='mouse' && !hero.classList.contains('lit'))ignite()
+function enterSite(silent){
+  if(entering)return
+  entering=true
+  quietEntry=silent
+  // Lecture dans le geste d’entrée lui-même, sans attendre l’animation.
+  if(silent)flashNeon()
+  else ignite()
 }
-light.onclick=ignite
+$('#enter').onclick=()=>enterSite(false)
+entry.oncancel=e=>{e.preventDefault();enterSite(true)}
+if((!location.hash || location.hash==='#accueil') && entry.showModal){
+  entry.showModal()
+  draw($('#entry-ink'))
+  draw()
+}else{
+  hero.classList.add('lit')
+}
+light.onclick=()=>{quietEntry=false;ignite()}
 // Ne pas détourner les liens, les commandes du diaporama ou le défilement.
 function resumeNeon(e){
   if(!e.isTrusted || !soundBlocked || !heroVisible() || e.target.closest('a,button'))return

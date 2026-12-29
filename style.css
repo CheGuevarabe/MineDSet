@@ -345,3 +345,50 @@ body:has(dialog[open]){overflow:hidden}
  .chapter{gap:4vw}
  .chapter h2{font-size:6.5vw}
 }
+
+/* Entrée de la salle */
+#entry{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;overflow:auto;background:radial-gradient(ellipse at 50% 46%,#171617 0%,#090909 49%,#040404 90%);color:var(--paper)}
+#entry::backdrop{background:#080808}
+#entry[open]{display:grid;place-items:center}
+#entry-ink{position:absolute;inset:0;width:100%;height:100%;opacity:.64;pointer-events:none}
+.entry-content{position:relative;display:grid;justify-items:center;gap:0;padding:16px 0}
+.entry-brand{font:clamp(34px,6svh,78px)/1 Anton;letter-spacing:-.035em;text-transform:uppercase;transform:skew(-6deg) rotate(-4deg);margin:0 0 2.8svh}
+.entry-brand:after{content:"";position:absolute;inset:104% -8% -18%;background:var(--red);clip-path:polygon(0 60%,32% 14%,84% 8%,78% 27%,100% 17%,92% 38%,96% 51%,37% 75%,8% 100%,17% 69%)}
+#entry button{position:relative;top:auto;right:auto;border:0;border-radius:0;color:inherit;background:transparent;width:auto;height:auto;touch-action:manipulation}
+#enter{display:grid;justify-items:center;gap:4svh;outline:none}
+.entry-emblem{display:block;position:relative;width:min(93vw,67svh,740px);aspect-ratio:480/396;isolation:isolate;mix-blend-mode:screen}
+.entry-emblem picture{display:block;position:absolute;inset:0;overflow:hidden}
+#entry .entry-emblem img{width:125%;height:auto;max-height:none;max-width:none;position:absolute;left:50%;top:50%;transform:translate(-46.5%,-49%);clip-path:inset(27% 13% 27% 13%);filter:grayscale(1) brightness(.42) contrast(1.09)}
+.entry-ring{position:absolute;inset:0;width:100%;height:100%;stroke:var(--red);stroke-width:4;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-5deg);overflow:visible}
+.entry-ring path+path{stroke-width:1.6}
+.entry-cta{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--red);color:#090909;font:clamp(20px,2.7svh,32px) Barlow;letter-spacing:.045em;text-transform:uppercase;padding:.78em 1.65em;transform:skew(-8deg) rotate(-2deg);transition:box-shadow .22s,background .22s}
+.entry-cta svg{width:1em;height:1em;fill:currentColor;stroke-width:1}
+#enter:focus-visible .entry-cta{outline:2px solid white;outline-offset:6px}
+@media(hover:hover){
+ #enter:hover .entry-cta{background:var(--paper);box-shadow:6px 6px var(--red)}
+}
+#entry.ignited .entry-emblem img{animation:strike .9s both;filter:grayscale(1) brightness(1.26)}
+#entry.ignited .entry-ring{stroke-dashoffset:0;transition:stroke-dashoffset .48s .22s cubic-bezier(.21,.6,.28,1)}
+#entry.ignited .entry-cta{opacity:0;transition:opacity .15s}
+#entry.ignited,#entry.ignited::backdrop{animation:enter-site .27s .67s both}
+@keyframes enter-site{from{opacity:1}to{opacity:0}}
+@media(max-height:560px){
+ .entry-content{padding-block:6px}
+ .entry-brand{font-size:clamp(22px,7svh,34px);margin-bottom:1svh}
+ #enter{gap:1svh}
+ .entry-emblem{width:min(70vw,57svh)}
+ .entry-cta{padding:.52em 1em;font-size:18px}
+}
+/* Coût équivalent de séances achetées séparément */
+.ticket:first-child dl{margin-bottom:0}
+.ticket .saving{display:block;font:clamp(15px,1.28vw,23px) Barlow;letter-spacing:.015em;text-transform:none;color:#b11d13;margin-top:3px}
+.ticket dd{white-space:nowrap}
+.ticket s{position:relative;display:inline-block;font: .79em Barlow;color:#615b57;text-decoration:none;margin-right:.45em}
+.ticket s:after{content:"";position:absolute;inset:49% -6% auto;height:3px;background:#d4261c;transform:rotate(-13deg);clip-path:polygon(0 30%,92% 0,100% 70%,8% 100%)}
+.comparison{border-top:1px solid #08080859;padding:12px 0 22px;font:clamp(14px,1.2vw,20px)/1.3 Barlow;color:#39332f}
+@media(max-width:450px){
+ .ticket dl div{gap:4px}
+ .ticket s{margin-right:.16em}
+ .ticket dd{font-size:clamp(21px,6vw,25px)}
+ .ticket .saving{font-size:14px}
+}
