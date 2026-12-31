@@ -6,8 +6,8 @@
 <title>Mine.D.Set - Coaching Sport privé et collectif à La Louvière</title>
 <meta name="description" content="Découvre Mine.D.Set, la salle de sport inspirée de One Piece. Retrouve les tarifs des séances individuelles et collectives à La Louvière et réserve avec Matthias.">
 <link rel="icon" href="assets/logo.svg">
-<link rel="stylesheet" href="style.css?v=90903e049e">
-<script defer src="site.js?v=18b31bc5e9"></script>
+<link rel="stylesheet" href="style.css?v=27ec042c51">
+<script defer src="site.js?v=45c2189dfe"></script>
 <link rel="stylesheet" href="mascotte.css?v=bd715ade49">
 <script defer src="mascotte.js?v=cbccf023b2"></script>
 </head>
@@ -70,9 +70,9 @@
 <p>Ici, on se retrouve autour d’une barre, on compte les répétitions à deux et on s’encourage jusqu’à la dernière.</p>
 <a class="link" href="#presentation">Découvre ton futur coach <svg class="down"><use href="#arrow"/></svg></a>
 </div>
-<div class="tour">
-<button class="panel" aria-label="Agrandir la photo de la salle"><picture><source media="(max-width: 800px)" srcset="assets/studio-800.webp"><img loading="lazy" decoding="async" src="assets/studio.webp" alt="Vue d’ensemble de la salle"></picture><span>+</span></button>
-<div class="tourbar"><output aria-live="polite">01 / 04</output><button class="next" aria-label="Photo suivante de la salle"><svg><use href="#arrow"/></svg></button></div>
+<div class="tour" aria-label="Visite de la salle">
+<button class="panel" aria-label="Agrandir la photo"><picture><source media="(max-width: 800px)" srcset="assets/salle-172-800.webp"><img loading="lazy" decoding="async" src="assets/salle-172.webp" alt="Vue d’ensemble de la salle depuis les tapis"></picture><span>+</span></button>
+<div class="tourbar"><output aria-live="polite">01 / 09</output><button class="next prev" aria-label="Photo précédente"><svg><use href="#arrow"/></svg></button><button class="next" aria-label="Photo suivante"><svg><use href="#arrow"/></svg></button></div>
 </div>
 </section>
 <section id="presentation">
@@ -110,7 +110,10 @@
 </article></div>
 </section>
 <section id="training" class="chapter">
-<button class="panel" aria-label="Agrandir la photo du matériel"><picture><source media="(max-width: 800px)" srcset="assets/bike-800.webp"><img loading="lazy" decoding="async" src="assets/bike.webp" alt="Le matériel de Mine.D.Set"></picture><span>+</span></button>
+<div class="tour" aria-label="Matériel">
+<button class="panel" aria-label="Agrandir la photo"><picture><source media="(max-width: 800px)" srcset="assets/salle-968-800.webp"><img loading="lazy" decoding="async" src="assets/salle-968.webp" alt="Le vélo elliptique devant la cage de musculation"></picture><span>+</span></button>
+<div class="tourbar"><output aria-live="polite">01 / 02</output><button class="next prev" aria-label="Photo précédente"><svg><use href="#arrow"/></svg></button><button class="next" aria-label="Photo suivante"><svg><use href="#arrow"/></svg></button></div>
+</div>
 <div class="story">
 <div class="label">Chapitre 03</div>
 <h2>Entraînement<b>.</b></h2>
@@ -126,18 +129,23 @@
 <div class="solo">
 <div class="session-head"><h3>Matthias en solo</h3><div class="pager"><button class="next prev" aria-label="Vidéo solo précédente"><svg><use href="#arrow"/></svg></button><button class="next" aria-label="Vidéo solo suivante"><svg><use href="#arrow"/></svg></button></div></div>
 <div class="feature">
-<button class="movie" aria-label="Lire la vidéo solo"><video muted playsinline preload="metadata"></video></button>
+<button class="movie" aria-label="Lire la vidéo solo"><img class="poster" loading="lazy" src="assets/solo-1.webp" alt="Dips"></button>
 <div class="playlist" aria-label="Vidéos de Matthias">
-<button data-time="7" data-file="assets/clip1.mp4">Dips</button>
-<button data-time="12" data-file="assets/clip8.mp4">Rowing à la T-bar</button>
-<button data-time="5" data-file="assets/clip10.mp4">Prépa foot</button>
-<button data-time="3" data-file="assets/clip9.mp4">Prépa complète force/endurance</button>
-<button data-time="4" data-file="assets/clip6.mp4">Circuit cardio</button>
-<button data-time="7" data-file="assets/clip7.mp4">Mobilité des hanches</button>
-<button data-time="10" data-file="assets/clip5.mp4">Après mon coaching, voici de quoi tu seras capable !</button>
+<button data-poster="assets/solo-1.webp" data-file="assets/clip1.mp4">Dips</button>
+<button data-poster="assets/solo-8.webp" data-file="assets/clip8.mp4">Rowing à la T-bar</button>
+<button data-poster="assets/solo-10.webp" data-file="assets/clip10.mp4">Prépa foot</button>
+<button data-poster="assets/solo-9.webp" data-file="assets/clip9.mp4">Prépa complète force/endurance</button>
+<button data-poster="assets/solo-6.webp" data-file="assets/clip6.mp4">Circuit cardio</button>
+<button data-poster="assets/solo-7.webp" data-file="assets/clip7.mp4">Mobilité des hanches</button>
+<button data-poster="assets/solo-5.webp" data-file="assets/clip5.mp4">Après mon coaching, voici de quoi tu seras capable !</button>
 </div></div></div>
-<div class="group"><div class="session-head"><h3>Cours collectif</h3></div>
-<button class="movie" aria-label="Lire le cours collectif"><video muted playsinline preload="metadata" src="assets/clip3.mp4#t=5"></video></button></div>
+<div class="group">
+<div class="session-head"><h3>Cours collectif</h3>
+<div class="pager"><button class="next prev" aria-label="Cours collectif précédent"><svg><use href="#arrow"/></svg></button><button class="next" aria-label="Cours collectif suivant"><svg><use href="#arrow"/></svg></button></div></div>
+<button class="movie" aria-label="Lire le cours collectif">
+<img class="poster" src="assets/collectif-6.webp" alt="Quatre personnes sur différents ateliers de musculation" loading="lazy">
+<output aria-live="polite">01 / 05</output>
+</button></div>
 </div>
 </section>
 <section id="offres">
@@ -162,13 +170,30 @@
 <p>1&nbsp;h avec ton équipage !</p>
 <dl>
 <div><dt>1 séance</dt><dd>15 €</dd></div>
-<div><dt>5 séances</dt><dd>70 €</dd></div>
+<div><dt>5 séances<span class="saving">Tu économises 5 €</span></dt><dd><s>75 €</s> 70 €</dd></div>
 </dl>
-<div class="rate-note">Tarifs par personne</div>
+<div class="rate-note">Tarifs par personne</div><div class="comparison">75 € pour 5 séances à l’unité, à 15 € chacune.</div>
 <a class="cta" target="_blank" rel="noopener" href="https://wa.me/32477263355?text=Salut%20Matthias%20%21%20Je%20voudrais%20r%C3%A9server%20un%20cours%20collectif.%20Quels%20sont%20tes%20cr%C3%A9neaux%20%3F"><svg><use href="#wa"/></svg>Réserver en groupe<svg class="up"><use href="#arrow"/></svg></a>
 </article>
 </div>
 </section>
+<dialog id="resolution" aria-labelledby="resolution-title" aria-describedby="resolution-copy">
+<button type="button" class="close" aria-label="Fermer l’offre" autofocus>×</button>
+<div class="label">Offre exclusive · 2027</div>
+<div class="resolution-head">
+<h2 id="resolution-title">Nouvelles<br>résolutions<b>.</b></h2>
+<span class="crew" data-pose="offres" aria-hidden="true"></span>
+</div>
+<p class="invitation">Rejoins l’équipage !</p>
+<p id="resolution-copy">Avec ton binôme ou en groupe de 4, viens t’entraîner avec moi pendant 5 séances d’une heure.</p>
+<div class="voucher">
+<div><strong>5 séances</strong><span>par personne</span></div>
+<div><s>75 €</s> <strong>70 €</strong></div>
+</div>
+<p class="saving-note">Tu économises 5 € par rapport à 5 séances à l’unité.</p>
+<a class="cta" target="_blank" rel="noopener" href="https://wa.me/32477263355?text=Salut%20Matthias%20!%20J%E2%80%99aimerais%20r%C3%A9server%20un%20cr%C3%A9neau%20cette%20semaine%20pour%20un%20cours%20collectif%20et%20profiter%20de%20l%E2%80%99offre%20%C2%AB%20sp%C3%A9ciale%20r%C3%A9solution%202027%20%C2%BB%20%C3%A0%2070%20%E2%82%AC%20par%20personne%20pour%205%20s%C3%A9ances.%20Quelles%20sont%20tes%20disponibilit%C3%A9s%20%3F"><svg><use href="#wa"/></svg>Réserve dès maintenant<svg class="up"><use href="#arrow"/></svg></a>
+<button class="dismiss" type="button">Continuer la visite</button>
+</dialog>
 <dialog id="player" aria-label="Exercice en vidéo"><button class="close" aria-label="Fermer la vidéo">×</button><video controls playsinline></video><div class="pager"><button class="next prev" aria-label="Exercice précédent"><svg><use href="#arrow"/></svg></button><output aria-live="polite"></output><button class="next" aria-label="Exercice suivant"><svg><use href="#arrow"/></svg></button></div></dialog>
 <audio id="buzz" preload="auto" src="assets/neon.wav?v=886363c0"></audio>
 <section id="contact">
@@ -191,7 +216,7 @@
 </div>
 <div class="map-box">
 <a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.46495%2C4.20493" target="_blank" rel="noopener" aria-label="Itinéraire Google Maps vers Mine.D.Set, chaussée de Redemont 119">
-<img class="district" loading="lazy" src="assets/plan.svg" alt="Plan du quartier de la salle à La Louvière">
+<picture><source media="(min-width: 1025px)" srcset="assets/plan.svg"><img class="district" src="assets/plan-mobile.png" width="1400" height="1022" alt="Plan du quartier de la salle à La Louvière"></picture>
 <span class="pin"><img src="assets/logo.svg" alt=""></span>
 <span class="map-link">Itinéraire Google Maps <svg class="up"><use href="#arrow"/></svg></span>
 </a>
@@ -215,7 +240,11 @@
 <h3>Crédits</h3>
 <p>Hébergement de la version en ligne · GitHub Pages, GitHub, Inc.<br>Plan d’après les données <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap, sous licence ODbL</a>.</p>
 </dialog><a class="link" href="#accueil">Retour en haut <svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></a></footer>
-<dialog id="zoom" aria-label="Photo agrandie"><button class="next" aria-label="Photo suivante de la salle"><svg><use href="#arrow"/></svg></button><button class="close" aria-label="Fermer">×</button><img alt=""></dialog>
+<dialog id="zoom" aria-label="Photo agrandie">
+<button class="close" aria-label="Fermer">×</button>
+<img alt="">
+<div class="pager"><button class="next prev" aria-label="Photo précédente"><svg><use href="#arrow"/></svg></button><output aria-live="polite"></output><button class="next" aria-label="Photo suivante"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
 </body></html>
 
 

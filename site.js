@@ -28,13 +28,112 @@ function menu(open){
 $('#burger').onclick=()=>menu(!$('#menu').classList.contains('open'))
 document.addEventListener('click',e=>{if(!e.target.closest('#burger')) menu(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
-const modal=document.getElementById("zoom")
-document.querySelectorAll('.panel').forEach(el=>el.onclick=()=>{
-  $('#zoom img').src=el.querySelector('img').currentSrc || el.querySelector('img').src
-  $('#zoom img').alt=el.querySelector('img').alt
-  modal.querySelector(".next").hidden=!el.closest(".tour");modal.showModal()
-})
-modal.onclick=()=>modal.close()
+// Sur les anciens Safari, <dialog> ne fournit pas toujours showModal().
+for(const dialog of document.querySelectorAll('dialog')){
+  if(typeof dialog.showModal==='function')continue
+  let previous
+  dialog.showModal=()=>{
+    previous=document.activeElement
+    dialog.setAttribute('open','')
+    dialog.open=true
+    document.body.classList.add('dialog-open')
+    dialog.querySelector('button').focus()
+  }
+  dialog.close=()=>{
+    if(!dialog.open)return
+    dialog.open=false
+    dialog.removeAttribute('open')
+    document.body.classList.remove('dialog-open')
+    dialog.dispatchEvent(new Event('close'))
+    if(previous)previous.focus()
+  }
+  document.addEventListener('keydown',e=>{
+    if(dialog.open && e.key==='Escape' && dialog.dispatchEvent(new Event('cancel',{cancelable:true})))dialog.close()
+  })
+}
+// Une seule navigation pour la salle, le matériel et les deux pages du carnet.
+const wrap=(n,len)=>(n+len)%len
+const count=(n,len)=>[n+1,len].map(x=>String(x).padStart(2,'0')).join(' / ')
+const modal=$('#zoom')
+const shots=[
+  ['assets/salle-172.webp','assets/salle-172-800.webp','Vue d’ensemble de la salle depuis les tapis'],
+  ['assets/salle-861.webp','assets/salle-861-800.webp','Rangements, tapis et accessoires sous le néon'],
+  ['assets/salle-288.webp','assets/salle-288-800.webp','Le plateau d’entraînement face au miroir'],
+  ['assets/salle-227.webp','assets/salle-227-800.webp','Les affiches et le tonneau près de la fenêtre'],
+  ['assets/salle-809.webp','assets/salle-809-800.webp','Les haltères et les steps sous l’emblème de Mine.D.Set'],
+  ['assets/salle-968.webp','assets/salle-968-800.webp','Le vélo elliptique devant la cage de musculation'],
+  ['assets/salle-901.webp','assets/salle-901-800.webp','Les barres le long du mur noir'],
+  ['assets/salle-326.webp','assets/salle-326-800.webp','Les steps au pied du néon'],
+  ['assets/salle-448.webp','assets/salle-448-800.webp','Le crâne lumineux au-dessus de la salle']
+]
+const compact=matchMedia('(max-width: 800px)')
+let zoomGallery
+function pager(el,move){
+  el.querySelectorAll('button.next').forEach(button=>{
+    button.onclick=()=>move(button.classList.contains('prev')?-1:1)
+  })
+}
+function keys(dialog,move){
+  dialog.onkeydown=e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault()
+      move(e.key==='ArrowRight'?1:-1)
+    }
+  }
+}
+function gallery(container,items){
+  const buttons=[...container.querySelectorAll('.panel')]
+  const tour=container.classList.contains('tour')
+  let pos=0
+  function move(step){
+    pos=wrap(pos+step,items.length)
+    const [large,small,alt]=items[pos]
+    if(tour){
+      const image=container.querySelector('img')
+      container.querySelector('source').srcset=small
+      image.src=large
+      image.alt=alt
+      container.querySelector('output').value=count(pos,items.length)
+    }
+    if(zoomGallery===move){
+      const image=modal.querySelector('img')
+      image.src=compact.matches?small:large
+      image.alt=alt
+      modal.querySelector('output').value=count(pos,items.length)
+    }
+  }
+  if(tour){
+    pager(container,move)
+    swipe(container,move)
+  }
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    if(!tour)pos=i
+    zoomGallery=move
+    move(0)
+    modal.showModal()
+  })
+}
+gallery($('#salle .tour'),shots)
+gallery($('#training .tour'),[shots[5],shots[4]])
+gallery($('.sketches'),Array.from(document.querySelectorAll('.sketches picture'),picture=>{
+  const img=picture.querySelector('img')
+  return [img.src,picture.querySelector('source').srcset,img.alt]
+}))
+const zoomStep=step=>zoomGallery?.(step)
+pager(modal,zoomStep)
+keys(modal,zoomStep)
+swipe(modal,zoomStep)
+modal.querySelector('.close').onclick=()=>modal.close()
+modal.onclose=()=>{zoomGallery=null}
+window.addEventListener('resize',()=>{if(modal.open)zoomStep(0)})
+function closeOutside(dialog){
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return
+    const r=dialog.getBoundingClientRect()
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+  })
+}
+closeOutside(modal)
 const ribbon=document.createElement('div')
 ribbon.className='ribbon'
 ribbon.setAttribute('aria-hidden','true')
@@ -207,75 +306,107 @@ $('.portrait').onclick=function(){
 
 
 }
-const views=[
- ['assets/studio.webp','assets/studio-800.webp','Vue d’ensemble de la salle'],
- ['assets/mirror.webp','assets/mirror-800.webp','Le miroir et le plateau d’entraînement'],
- ['assets/bike.webp','assets/bike-800.webp','Le vélo elliptique et la cage'],
- ['assets/window.webp','assets/window-800.webp','Le coin près de la fenêtre']
+// Chaque playlist conserve sa position, même une fois le lecteur fermé.
+const player=$('#player'),film=$('#player video')
+const soloButtons=[...document.querySelectorAll('.playlist button')]
+const soloClips=soloButtons.map(b=>[b.dataset.file,b.dataset.poster,b.textContent])
+const groupClips=[
+ ['assets/collectif-6.mp4','assets/collectif-6.webp','Circuit à quatre avec haltères, sangles et caisson'],
+ ['assets/collectif-4.mp4','assets/collectif-4.webp','Exercices sur l’échelle de rythme et travail au sol'],
+ ['assets/collectif-7.mp4','assets/collectif-7.webp','Travail des appuis et montées sur caisson'],
+ ['assets/collectif-5.mp4','assets/collectif-5.webp','Ateliers de coordination en groupe'],
+ ['assets/collectif-3.mp4','assets/collectif-3.webp','Entraînement en groupe dans la salle']
 ]
-let view=0
-function visit(step){
- view=(view+views.length+step)%views.length
- const [src,small,alt]=views[view]
- const img=$('.tour img')
- $('.tour source').srcset=small||src
- img.src=src
- img.alt=alt
- if(modal.open){
-   $('#zoom img').src=matchMedia('(max-width: 800px)').matches && small ? small : src
-   $('#zoom img').alt=alt
- }
- $('.tour output').value='0'+(view+1)+' / 0'+views.length
+let playerStep
+function playlist(container,clips,solo){
+  const preview=container.querySelector('.movie')
+  let pos=0
+  function select(index){
+    pos=wrap(index,clips.length)
+    const [,cover,title]=clips[pos]
+    const counter=count(pos,clips.length)
+    const label=solo?title:'Cours collectif · '+counter
+    const image=preview.querySelector('img')
+    image.src=cover
+    image.alt=title
+    if(solo)soloButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===pos))
+    else preview.querySelector('output').value=counter
+    preview.setAttribute('aria-label','Lire la vidéo · '+label)
+    if(player.open && playerStep===move)play()
+  }
+  function move(step){select(pos+step)}
+  function play(){
+    const [src,cover,title]=clips[pos]
+    playerStep=move
+    const label=solo?title:'Cours collectif · '+count(pos,clips.length)
+    player.querySelector('output').value=label
+    film.setAttribute('aria-label',label)
+    film.poster=cover
+    film.src=src
+    if(!player.open)player.showModal()
+    film.play().catch(()=>{})
+  }
+  if(solo)soloButtons.forEach((button,i)=>button.onclick=()=>select(i))
+  pager(container,move)
+  swipe(preview,move)
+  preview.onclick=play
+  select(0)
 }
-$('.tour .next').onclick=()=>visit(1)
-$('#zoom .next').onclick=e=>{e.stopPropagation();visit(1)}
-const player=$('#player'),film=$('#player video'),playlist=[...document.querySelectorAll('.playlist button')]
-let index=0
-function choose(n){
- index=(n+playlist.length)%playlist.length
- const item=playlist[index]
- playlist.forEach((b,i)=>b.setAttribute('aria-pressed',i===index))
- $('.solo video').src=item.dataset.file+'#t='+item.dataset.time
- $('.solo .movie').setAttribute('aria-label','Lire la vidéo • '+item.textContent)
- $('#player output').value=item.textContent
- if(player.open)play(true)
-}
-function play(solo){
- $('#player .pager').hidden=!solo
- film.src=solo?playlist[index].dataset.file:$('.group video').src.split('#')[0]
- film.setAttribute('aria-label',solo?playlist[index].textContent:'Cours collectif')
- if(!player.open)player.showModal()
- film.play().catch(()=>{})
-}
-playlist.forEach((btn,i)=>btn.onclick=()=>choose(i))
-document.querySelectorAll('.pager button').forEach(btn=>btn.onclick=()=>choose(index+(btn.classList.contains('prev')?-1:1)))
-$('.solo .movie').onclick=()=>play(true)
-$('.group .movie').onclick=()=>play(false)
+playlist($('.solo'),soloClips,true)
+playlist($('.group'),groupClips,false)
+pager(player,step=>playerStep(step))
+keys(player,step=>playerStep(step))
+swipe(player,step=>playerStep(step))
 $('#player .close').onclick=()=>player.close()
 player.onclose=()=>{film.pause();film.removeAttribute('src');film.load()}
-choose(0)
 function swipe(el,move){
- let x,y
- el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true})
- el.addEventListener('touchend',e=>{
-   const dx=e.changedTouches[0].clientX-x
-   if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y))move(dx<0?1:-1)
- },{passive:true})
+  let start=null
+  el.addEventListener('touchstart',e=>{
+    start=e.touches.length===1?e.touches[0]:null
+  },{passive:true})
+  el.addEventListener('touchcancel',()=>{start=null})
+  el.addEventListener('touchend',e=>{
+    if(!start||e.touches.length)return
+    const dx=e.changedTouches[0].clientX-start.clientX
+    const dy=e.changedTouches[0].clientY-start.clientY
+    start=null
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.25){
+      if(e.cancelable && !el.matches('dialog'))e.preventDefault()
+      move(dx<0?1:-1)
+    }
+  },{passive:false})
 }
-swipe($('.tour'),visit)
-swipe($('.solo .movie'),step=>choose(index+step))
-modal.onkeydown=e=>{
- if(!$('#zoom .next').hidden && ['ArrowLeft','ArrowRight'].includes(e.key))visit(e.key==='ArrowRight'?1:-1)
-}
-
-
-
 
 const legal=$('#legal')
 $('#legal-open').onclick=()=>legal.showModal()
 $('#legal .close').onclick=()=>legal.close()
-legal.onclick=e=>{
- const r=legal.getBoundingClientRect()
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) legal.close()
+closeOutside(legal)
+
+// Une invitation à chaque passage près du titre du chapitre 3.
+const resolution=$('#resolution')
+const training=$('#training')
+let offerArmed=true, offerTimer
+function nearTraining(top){
+  return top<=innerHeight*.56 && top>=-innerHeight*.2
 }
-swipe(modal,step=>{if(!$('#zoom .next').hidden) visit(step)})
+function showOffer(){
+  offerTimer=null
+  if(!offerArmed||!nearTraining(training.getBoundingClientRect().top)||document.hidden||document.querySelector('dialog[open]'))return
+  offerArmed=false
+  resolution.showModal()
+}
+function watchTraining(){
+  if(resolution.open)return
+  const top=training.getBoundingClientRect().top
+  // Une marge évite les réouvertures lors de petits mouvements après fermeture.
+  if(top>innerHeight*.8 || top < -innerHeight*.45)offerArmed=true
+  if(!nearTraining(top)){
+    clearTimeout(offerTimer)
+    offerTimer=null
+  }else if(offerArmed && !offerTimer && scrollY>0){
+    offerTimer=setTimeout(showOffer,180)
+  }
+}
+window.addEventListener('scroll',watchTraining,{passive:true})
+resolution.querySelectorAll('button,a').forEach(el=>el.addEventListener('click',()=>resolution.close()))
+closeOutside(resolution)

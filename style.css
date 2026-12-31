@@ -186,8 +186,7 @@ blockquote{font-size:clamp(22px,2vw,40px)}
 .prev svg{transform:rotate(180deg)}
 .feature{display:grid;grid-template-columns:1fr .95fr;gap:2vw}
 .movie{position:relative;width:100%;height:clamp(410px,40vw,750px);overflow:hidden;border-bottom:4px solid var(--red)}
-.movie video{width:100%;height:100%;object-fit:cover;filter:saturate(.91);transition:.3s}
-.movie:hover video{filter:none;scale:1.04}
+
 .movie:after{content:"▶";position:absolute;inset:0;margin:auto;display:grid;place-items:center;background:var(--red);color:#080808;width:60px;height:60px;border-radius:50%;font:24px Arial}
 .playlist{display:grid;counter-reset:item;grid-template-rows:repeat(7,1fr)}
 .playlist button{counter-increment:item;display:flex;align-items:center;text-align:left;gap:1vw;text-transform:uppercase;font:clamp(17px,1.65vw,38px) Barlow;border-bottom:1px solid #444}
@@ -224,7 +223,7 @@ blockquote{font-size:clamp(22px,2vw,40px)}
 #accueil{overflow:clip}.photos picture:nth-child(2) img{mix-blend-mode:screen}
 
 /* Séance et carnet en couleur, au-dessus de la texture du papier */
-.tour,#training .panel,.sketches,.map-box{position:relative;z-index:11}
+.tour,.sketches,.map-box{position:relative;z-index:11}
 .panel picture{display:contents}
 .sketches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;margin:0 -1.6vw}
 .sketches .panel{border:5px solid var(--paper);width:116%;height:auto;aspect-ratio:3/4;transform:translateY(-21%) rotate(-7deg);box-shadow:4px 7px 20px #000a}
@@ -247,7 +246,7 @@ blockquote{font-size:clamp(22px,2vw,40px)}
 .stub:after{content:"";width:20%;height:1em;background:repeating-linear-gradient(105deg,#111 0 3px,transparent 3px 6px,#111 6px 12px,transparent 12px 15px)}
 .ticket h3,#legal h2{color:inherit;transform:skew(-6deg);font:clamp(54px,6.2vw,116px)/1 Anton;letter-spacing:-.03em;text-transform:uppercase;margin:26px 0 0}
 .ticket p{font:clamp(17px,1.65vw,32px) Marker;transform:rotate(-3deg);margin:0 0 14px 14%;color:#db2017}
-.ticket+article p{color:#121212}
+.ticket+article p,.ticket+article .saving,.ticket+article .comparison,.ticket+article s{color:#121212}.ticket+article s:after{background:white}
 .ticket dl{margin:18px 0 0;font:clamp(21px,2.1vw,38px) Barlow;text-transform:uppercase}
 .ticket dl div,.booking dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid #08080859}
 .ticket dd,.booking dd{margin:0}
@@ -392,3 +391,103 @@ body:has(dialog[open]){overflow:hidden}
  .ticket dd{font-size:clamp(21px,6vw,25px)}
  .ticket .saving{font-size:14px}
 }
+/* Visite, carnet et lecteur */
+.tour .panel img{object-position:center}
+.tour .next{width:46px;height:46px}
+.tourbar{gap:8px}
+#action .movie{z-index:11;display:block;background:#080808}
+.movie .poster{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.movie:hover .poster{transform:scale(1.035)}
+.group .movie:after{top:auto;bottom:6%;width:52px;height:52px;font-size:21px}
+.group output{position:absolute;top:14px;left:14px;font:16px Anton;letter-spacing:.08em;background:#080808db;padding:6px 10px}
+#action .movie img{pointer-events:none}
+#action .group .session-head{max-width:100%}
+.group h3{font-size:clamp(22px,2.4vw,47px)}
+@media(max-width:1150px){
+ .group .pager{gap:6px}
+ .group .pager .next{width:37px;height:37px}
+ .group h3{font-size:clamp(19px,2.2vw,29px)}
+}
+@media(max-width:900px){
+ .group .session-head{width:min(440px,100%)}
+ .group h3{font-size:clamp(19px,5vw,36px)}
+}
+@media(max-width:450px){
+ .tour .next{width:42px;height:42px}
+ .tourbar output{font-size:16px}
+}
+#zoom .pager{background:#0b0b0b;color:var(--paper);font:18px Anton;letter-spacing:.1em;justify-content:space-between;padding:10px}
+#zoom .next{transform:none}
+#zoom img{max-height:calc(92vh - 64px);max-height:calc(92svh - 64px);margin:auto;object-fit:contain;touch-action:pan-y pinch-zoom}
+#zoom .close{z-index:2}
+#zoom,#player{background:#080808}
+#player video{max-height:calc(90vh - 72px);max-height:calc(90svh - 72px);width:min(92vw,50vh);width:min(92vw,50svh)}
+@supports not (height:1svh){
+ #accueil{height:max(670px,96vh)}
+ .photos picture:first-child img{width:clamp(112vw,195vh,124vw)}
+ .photos picture:nth-child(2) img{width:min(59vw,99vh)}
+ h1{font-size:min(12.65vw,22vh)}
+ .script{font-size:min(3.85vw,6.8vh)}
+ @media(max-aspect-ratio:1/1){
+  #accueil{height:max(740px,98vh)}
+  .photos picture:first-child img{width:clamp(108vw,106vh,230vw)}
+  .photos picture:nth-child(2) img{width:min(137vw,68vh)}
+  h1{font-size:min(20vw,12vh)}
+  .script{font-size:min(6.6vw,4vh)}
+ }
+}
+dialog:not([open]){display:none}
+body.dialog-open{overflow:hidden}
+.dialog-open:before{content:"";position:fixed;left:0;top:0;width:100%;height:100%;z-index:99;background:#000c}
+.dialog-open dialog[open]{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;z-index:100;max-height:92vh;overflow:auto;width:fit-content}
+.dialog-open #entry[open]{position:fixed;left:0;top:0;width:100%;height:100%;transform:none;max-height:none}
+.dialog-open #entry .entry-emblem{width:min(92vw,65vh);height:min(76vw,54vh)}
+/* Le plan garde une hauteur même sans aspect-ratio, inset ou chargement différé. */
+.map-box{display:block;position:relative;min-width:0;width:100%}
+.map-box .directions,.directions picture,.map-box .district{position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+@media(max-width:760px){
+ .map-box{min-height:290px;height:90vw;height:clamp(290px,90vw,540px);aspect-ratio:auto}
+ .map-box .pin:before{top:0;right:0;left:0}
+}
+@media(max-width:360px){.map-link{font-size:14px;gap:6px;padding:10px 8px}}
+
+/* Billet Nouvel An */
+#resolution{width:min(92vw,510px);max-height:92vh;max-height:92svh;overflow:auto;overscroll-behavior:contain;color:var(--paper);background:radial-gradient(ellipse at 98% 20%,#591912 0%,transparent 36%),#111;border:1px solid #49413d;border-top:6px solid var(--red);padding:clamp(21px,5vw,38px);padding-bottom:12px;box-shadow:5px 6px var(--red)}
+#resolution[open]{animation:ticket-in .36s cubic-bezier(.15,.83,.31,1.14)}
+@keyframes ticket-in{from{opacity:0;scale:.89;rotate:-4deg}to{opacity:1;scale:1;rotate:0deg}}
+#resolution::backdrop{background:#000c;backdrop-filter:blur(4px)}
+#resolution .close{width:36px;height:36px;font-size:25px;right:12px;top:12px}
+#resolution .label{font-size:11px;letter-spacing:.14em}
+.resolution-head{position:relative;margin:28px 0 0}
+#resolution h2{font-size:clamp(36px,10.4vw,59px);line-height:1.04;margin:0}
+#resolution .crew{position:absolute;width:26%;right:-2%;top:6%;transform:rotate(12deg)}
+.invitation{font:clamp(20px,5.6vw,30px) Marker;transform:rotate(-4deg);color:var(--red);margin:-.2em 0 24px .6em}
+#resolution-copy{font:16px/1.48 Arial;color:#eee}
+.voucher{display:flex;align-items:center;justify-content:space-between;color:#0b0b0b;background:var(--paper);margin:20px 0 12px;padding:17px 5%;transform:rotate(-1.5deg);mask:radial-gradient(circle 8px at left center,transparent 97%,black) left/51% 100% no-repeat,radial-gradient(circle 8px at right center,transparent 97%,black) right/51% 100% no-repeat}
+.voucher strong{font:clamp(21px,6.2vw,32px)/1.15 Anton;text-transform:uppercase;letter-spacing:-.02em}
+.voucher span{display:block;font:18px Barlow}
+.voucher div:last-child{white-space:nowrap;display:flex;align-items:center;gap:10px}
+.voucher div:last-child strong{font-size:clamp(34px,10vw,54px)}
+.voucher s{font:clamp(19px,5vw,25px) Barlow;color:#615b57;text-decoration:line-through solid #e62b1f 3px}
+#resolution .saving-note{font:16px/1.25 Barlow;text-align:center;color:#ddd;margin:14px 0 22px}
+#resolution .cta{width:100%;padding:16px 6px;gap:12px;justify-content:center;font-size:clamp(17px,4.6vw,22px)}
+#resolution .dismiss{position:static;width:100%;height:auto;color:#ddd;background:none;border:0;border-radius:0;padding:16px 0 8px;font:16px Barlow;text-transform:uppercase;letter-spacing:.05em}
+#resolution .dismiss:hover{color:white;text-decoration:underline}
+@media(max-width:355px){
+ #resolution .label{font-size:9px;gap:7px}
+ #resolution .crew{right:-5%;width:23%}
+ #resolution .cta{gap:6px;font-size:16px}
+ #resolution .cta svg{width:17px}
+}
+
+@media(max-height:630px){
+ #resolution{padding-block:18px 8px}
+ .resolution-head{margin-top:20px}
+ .invitation{margin-bottom:16px}
+ #resolution-copy{font-size:15px;line-height:1.35}
+ #resolution .saving-note{margin:10px 0 14px}
+ .voucher{margin:14px 0 8px;padding:12px 5%}
+ #resolution .cta{padding-block:12px}
+}
+
+#zoom button,#player button,.tour button,.movie{touch-action:manipulation}
